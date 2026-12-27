@@ -13,6 +13,9 @@ and React or from PHP, Python, C#, Go, Ruby, Rust and any other language. You ne
 Java, no API key and no validation server. The report explains errors in English or
 German and names the official rule.
 
+Free for evaluation and development. **Commercial licenses for production use are
+available on request:** [hello@heyrechnung.de](mailto:hello@heyrechnung.de?subject=Validator%20SDK)
+
 **[Try it in your browser](https://heyrechnung.de/en/validator-sdk/#sdk-playground)** ·
 [npm package](https://www.npmjs.com/package/@heyrechnung/validator) ·
 [Command-line download](https://github.com/heyrechnung/validator-native/releases/latest)
@@ -322,9 +325,22 @@ WASM URLs and Web Workers.
 
 ## About heyrechnung
 
-[heyrechnung](https://heyrechnung.de/en/) develops software for e-invoicing and ERP. The
-engines in this validator also check the e-invoices in our own product. We offer free
-tools for single invoices, with no installation:
+[heyrechnung](https://heyrechnung.de/en/) develops software for e-invoicing and ERP. We
+use the engines of this validator in our own products:
+
+- [Hey Craft](https://heyrechnung.de/en/hey-craft/): quotes, invoices and accounting for
+  trades and freelancers
+- [heyrechnung IDE](https://heyrechnung.de/en/tools/): opens, edits and validates
+  XRechnung and ZUGFeRD invoices in the browser and on macOS
+
+<a href="https://heyrechnung.de/en/tools/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/ide-dark.webp">
+    <img src="assets/ide-light.webp" alt="The heyrechnung IDE explains rule BR-CO-15 in an invoice with a wrong total">
+  </picture>
+</a>
+
+We also offer free tools for single invoices, with no installation:
 
 - [E-invoice validator for XRechnung and ZUGFeRD](https://heyrechnung.de/en/tools/e-invoice-validator/)
 - [Create an e-invoice from a PDF](https://heyrechnung.de/en/tools/pdf-to-e-invoice/)
@@ -334,7 +350,7 @@ tools for single invoices, with no installation:
 ## License
 
 Free for evaluation and development, also for companies. Production use requires a
-commercial license. Write to
+commercial license, which is available on request. Write to
 [hello@heyrechnung.de](mailto:hello@heyrechnung.de?subject=Validator%20SDK) or read more
 on [heyrechnung.de](https://heyrechnung.de/en/validator-sdk/).
 
