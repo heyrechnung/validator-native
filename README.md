@@ -7,22 +7,32 @@
 
 # heyrechnung: XRechnung, ZUGFeRD and Factur-X validator without Java
 
-[heyrechnung](https://heyrechnung.de/en/validator-sdk/) validates e-invoices in your own
-software: XRechnung, ZUGFeRD, Factur-X and EN 16931. Use it in the browser, in Node.js
-and React or from PHP, Python, C#, Go, Ruby, Rust and any other language. You need no
-Java, no API key and no validation server. The report explains errors in English or
-German and names the official rule.
-
-Free for evaluation and development. **Commercial licenses for production use are
-available on request:** [hello@heyrechnung.de](mailto:hello@heyrechnung.de?subject=Validator%20SDK)
+[heyrechnung](https://heyrechnung.de/en/validator-sdk/) validates XRechnung, ZUGFeRD,
+Factur-X and EN 16931 invoices in your own software. You need no Java, no API key and no
+validation server. Use it in the browser, in Node.js and React or from PHP, Python, C#,
+Go, Ruby, Rust and any other language. The report explains errors in English or German
+and names the official rule.
 
 **[Try it in your browser](https://heyrechnung.de/en/validator-sdk/#sdk-playground)** ·
 [npm package](https://www.npmjs.com/package/@heyrechnung/validator) ·
 [Command-line download](https://github.com/heyrechnung/validator-native/releases/latest)
 
-[![heyrechnung validates an XRechnung and explains rule BR-CO-16: Amount due for payment does not add up](assets/finding.png)](https://heyrechnung.de/en/validator-sdk/#sdk-playground)
+## Tested against Saxon, libxml2 and veraPDF
+
+| Check | Compared with | Result |
+| --- | --- | --- |
+| PDF/A | veraPDF 1.30.4 (Java) | Same result for 3,712 PDFs at each of the 11 PDF/A levels |
+| Business rules | Saxon (Java) | No difference in 6,148 documents |
+| XML Schema | libxml2 | Same result in 39,345 W3C test cases |
+
+PDF/A validation uses [vera.rs](https://github.com/heyrechnung/vera.rs), our open-source
+Rust port of veraPDF. The XML Schema engine is a port of libxml2, and the Schematron
+engine is our own.
+[Read how we test the engines and which differences we know about](https://heyrechnung.de/en/technology/validation-engines/).
 
 ## Validate XRechnung and ZUGFeRD without Java
+
+[![heyrechnung validates an XRechnung and explains rule BR-CO-16: Amount due for payment does not add up](assets/finding.png)](https://heyrechnung.de/en/validator-sdk/#sdk-playground)
 
 The common tools for checking XRechnung and PDF/A are Java programs. The heyrechnung
 validator is written in Rust. It runs as WebAssembly in browsers and Node.js, and as a single
@@ -38,20 +48,6 @@ file of about 20 MB everywhere else.
 
 The Linux binaries are statically linked, so a container image needs no extra
 packages for them.
-
-### Tested against Saxon, libxml2 and veraPDF
-
-PDF/A validation uses [vera.rs](https://github.com/heyrechnung/vera.rs), our open-source
-Rust port of veraPDF. The XML Schema engine is a port of libxml2, and the Schematron
-engine is our own. We compare all three with established tools:
-
-| Check | Compared with | Result |
-| --- | --- | --- |
-| XML Schema | libxml2 | Same result in 39,345 W3C test cases |
-| Business rules | Saxon (Java) | No difference in 6,148 documents |
-| PDF/A | veraPDF 1.30.4 (Java) | Same result for 3,712 PDFs at each of the 11 PDF/A levels |
-
-[Read how we test the engines and which differences we know about](https://heyrechnung.de/en/technology/validation-engines/).
 
 ## E-invoice validation in your language
 
