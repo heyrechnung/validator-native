@@ -9,13 +9,13 @@
 
 [heyrechnung](https://heyrechnung.de/en/validator-sdk/) validates e-invoices in your own
 software: XRechnung, ZUGFeRD, Factur-X and EN 16931. Use it in the browser, in Node.js
-and React or from PHP, Python, C#, Go, Ruby, Rust and any other language. You need no Java, no API key and no validation server. The report explains
-errors in English or German and names the official rule.
+and React or from PHP, Python, C#, Go, Ruby, Rust and any other language. You need no
+Java, no API key and no validation server. The report explains errors in English or
+German and names the official rule.
 
 **[Try it in your browser](https://heyrechnung.de/en/validator-sdk/#sdk-playground)** ·
 [npm package](https://www.npmjs.com/package/@heyrechnung/validator) ·
-[Command-line download](https://github.com/heyrechnung/validator-native/releases/latest) ·
-[Auf Deutsch: E-Rechnung validieren ohne Java](https://heyrechnung.de/validator-sdk/)
+[Command-line download](https://github.com/heyrechnung/validator-native/releases/latest)
 
 [![heyrechnung validates an XRechnung and explains rule BR-CO-16: Amount due for payment does not add up](assets/finding.png)](https://heyrechnung.de/en/validator-sdk/#sdk-playground)
 
@@ -319,22 +319,6 @@ const report = await validate({ file: pdfFile, invoice: editedXml }, { lang: 'en
 
 The [npm page](https://www.npmjs.com/package/@heyrechnung/validator) also covers custom
 WASM URLs and Web Workers.
-
-## E-Rechnung validieren ohne Java
-
-heyrechnung prüft XRechnung, ZUGFeRD und Factur-X direkt in deiner Software: im Browser,
-auf dem Server oder auf der Kommandozeile. Geprüft werden das XML-Schema, die
-Geschäftsregeln der EN 16931 und bei ZUGFeRD auch PDF/A. Die Rechnungen bleiben auf deinem
-Rechner oder Server.
-
-Mehr dazu steht auf der Seite
-[Validator SDK: E-Rechnungen in eigener Software validieren](https://heyrechnung.de/validator-sdk/).
-Für einzelne Rechnungen gibt es kostenlose Werkzeuge im Browser:
-
-- [E-Rechnung-Validator für XRechnung und ZUGFeRD](https://heyrechnung.de/tools/e-rechnung-validator/)
-- [XRechnung-Viewer: E-Rechnung öffnen und lesen](https://heyrechnung.de/tools/e-rechnung-oeffnen/)
-- [E-Rechnung bearbeiten](https://heyrechnung.de/tools/e-rechnung-bearbeiten/)
-- [Leitweg-ID zur XRechnung hinzufügen](https://heyrechnung.de/tools/leitweg-id-hinzufuegen/)
 
 ## About heyrechnung
 

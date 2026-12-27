@@ -1,9 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  XRechnung 3.0 in CII — dieselbe deutsche Verschärfung wie xrechnung-ubl.xml,
-  nur in der anderen Syntax. Das Profil steckt in BT-24 (der Guideline-ID);
-  geprüft wird gegen "xrechnung-cii" plus die von der KoSIT übernommenen
-  Peppol-Regeln.
+  XRechnung 3.0 in CII: the same invoice as xrechnung-ubl.xml in the other
+  syntax. The specification identifier (BT-24) selects the rules
+  "xrechnung-cii".
 -->
 <rsm:CrossIndustryInvoice
     xmlns:rsm="urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100"
@@ -24,7 +23,7 @@
       <udt:DateTimeString format="102">20260818</udt:DateTimeString>
     </ram:IssueDateTime>
     <ram:IncludedNote>
-      <ram:Content>Wartung der Schaltanlage im August, Einsatzbericht liegt bei.</ram:Content>
+      <ram:Content>Switchgear maintenance in August, service report attached.</ram:Content>
     </ram:IncludedNote>
   </rsm:ExchangedDocument>
   <rsm:SupplyChainTradeTransaction>
@@ -33,7 +32,7 @@
         <ram:LineID>1</ram:LineID>
       </ram:AssociatedDocumentLineDocument>
       <ram:SpecifiedTradeProduct>
-        <ram:Name>Wartung Schaltanlage</ram:Name>
+        <ram:Name>Switchgear maintenance</ram:Name>
       </ram:SpecifiedTradeProduct>
       <ram:SpecifiedLineTradeAgreement>
         <ram:NetPriceProductTradePrice>
@@ -59,7 +58,7 @@
         <ram:LineID>2</ram:LineID>
       </ram:AssociatedDocumentLineDocument>
       <ram:SpecifiedTradeProduct>
-        <ram:Name>FI-Schutzschalter 40 A</ram:Name>
+        <ram:Name>Residual-current circuit breaker, 40 A</ram:Name>
       </ram:SpecifiedTradeProduct>
       <ram:SpecifiedLineTradeAgreement>
         <ram:NetPriceProductTradePrice>
@@ -85,12 +84,12 @@
       <ram:SellerTradeParty>
         <ram:Name>Nordlicht Elektrotechnik GmbH</ram:Name>
         <ram:DefinedTradeContact>
-          <ram:PersonName>Serviceteam Anlagentechnik</ram:PersonName>
+          <ram:PersonName>Switchgear Service Team</ram:PersonName>
           <ram:TelephoneUniversalCommunication>
             <ram:CompleteNumber>+49 40 1234560</ram:CompleteNumber>
           </ram:TelephoneUniversalCommunication>
           <ram:EmailURIUniversalCommunication>
-            <ram:URIID>rechnung@nordlicht-elektro.example</ram:URIID>
+            <ram:URIID>invoices@nordlicht-elektro.example</ram:URIID>
           </ram:EmailURIUniversalCommunication>
         </ram:DefinedTradeContact>
         <ram:PostalTradeAddress>
@@ -100,14 +99,14 @@
           <ram:CountryID>DE</ram:CountryID>
         </ram:PostalTradeAddress>
         <ram:URIUniversalCommunication>
-          <ram:URIID schemeID="EM">rechnung@nordlicht-elektro.example</ram:URIID>
+          <ram:URIID schemeID="EM">invoices@nordlicht-elektro.example</ram:URIID>
         </ram:URIUniversalCommunication>
         <ram:SpecifiedTaxRegistration>
           <ram:ID schemeID="VA">DE123456789</ram:ID>
         </ram:SpecifiedTaxRegistration>
       </ram:SellerTradeParty>
       <ram:BuyerTradeParty>
-        <ram:Name>Stadt Musterstadt, Amt für Gebäudewirtschaft</ram:Name>
+        <ram:Name>City of Musterstadt, Building Management Office</ram:Name>
         <ram:PostalTradeAddress>
           <ram:PostcodeCode>21073</ram:PostcodeCode>
           <ram:LineOne>Rathausmarkt 1</ram:LineOne>
@@ -115,7 +114,7 @@
           <ram:CountryID>DE</ram:CountryID>
         </ram:PostalTradeAddress>
         <ram:URIUniversalCommunication>
-          <ram:URIID schemeID="EM">rechnungseingang@musterstadt.example</ram:URIID>
+          <ram:URIID schemeID="EM">invoices@musterstadt.example</ram:URIID>
         </ram:URIUniversalCommunication>
       </ram:BuyerTradeParty>
     </ram:ApplicableHeaderTradeAgreement>
@@ -143,7 +142,7 @@
         <ram:RateApplicablePercent>19</ram:RateApplicablePercent>
       </ram:ApplicableTradeTax>
       <ram:SpecifiedTradePaymentTerms>
-        <ram:Description>Zahlbar ohne Abzug bis zum 01.09.2026.</ram:Description>
+        <ram:Description>Payable without deduction by 1 September 2026.</ram:Description>
         <ram:DueDateDateTime>
           <udt:DateTimeString format="102">20260901</udt:DateTimeString>
         </ram:DueDateDateTime>

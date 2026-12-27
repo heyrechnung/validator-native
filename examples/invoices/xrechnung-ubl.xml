@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  XRechnung 3.0 in UBL — kein eigenes Format, sondern EN 16931 mit einer
-  deutschen Verschärfung (CIUS): dieselben Elemente, nur mehr Pflichtfelder.
-  Ausgewählt wird sie an BT-24; geprüft gegen das Regelwerk "xrechnung-ubl".
-  Pflicht sind hier zusätzlich die Leitweg-ID (BT-10), der Ansprechpartner
-  beim Verkäufer (BG-6), Ort und PLZ beider Seiten und die Zahlungsangaben.
+  XRechnung 3.0 in UBL. XRechnung is the German CIUS of EN 16931: the same
+  elements with more mandatory fields. The specification identifier (BT-24)
+  selects the rules "xrechnung-ubl". They also require the Leitweg-ID (BT-10),
+  the seller contact (BG-6), city and post code of both parties and the
+  payment instructions.
 -->
 <Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2"
          xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2"
@@ -15,12 +15,12 @@
   <cbc:IssueDate>2026-08-18</cbc:IssueDate>
   <cbc:DueDate>2026-09-01</cbc:DueDate>
   <cbc:InvoiceTypeCode>380</cbc:InvoiceTypeCode>
-  <cbc:Note>Wartung der Schaltanlage im August, Einsatzbericht liegt bei.</cbc:Note>
+  <cbc:Note>Switchgear maintenance in August, service report attached.</cbc:Note>
   <cbc:DocumentCurrencyCode>EUR</cbc:DocumentCurrencyCode>
   <cbc:BuyerReference>04011000-12345-67</cbc:BuyerReference>
   <cac:AccountingSupplierParty>
     <cac:Party>
-      <cbc:EndpointID schemeID="EM">rechnung@nordlicht-elektro.example</cbc:EndpointID>
+      <cbc:EndpointID schemeID="EM">invoices@nordlicht-elektro.example</cbc:EndpointID>
       <cac:PartyName>
         <cbc:Name>Nordlicht Elektrotechnik GmbH</cbc:Name>
       </cac:PartyName>
@@ -42,17 +42,17 @@
         <cbc:RegistrationName>Nordlicht Elektrotechnik GmbH</cbc:RegistrationName>
       </cac:PartyLegalEntity>
       <cac:Contact>
-        <cbc:Name>Serviceteam Anlagentechnik</cbc:Name>
+        <cbc:Name>Switchgear Service Team</cbc:Name>
         <cbc:Telephone>+49 40 1234560</cbc:Telephone>
-        <cbc:ElectronicMail>rechnung@nordlicht-elektro.example</cbc:ElectronicMail>
+        <cbc:ElectronicMail>invoices@nordlicht-elektro.example</cbc:ElectronicMail>
       </cac:Contact>
     </cac:Party>
   </cac:AccountingSupplierParty>
   <cac:AccountingCustomerParty>
     <cac:Party>
-      <cbc:EndpointID schemeID="EM">rechnungseingang@musterstadt.example</cbc:EndpointID>
+      <cbc:EndpointID schemeID="EM">invoices@musterstadt.example</cbc:EndpointID>
       <cac:PartyName>
-        <cbc:Name>Stadt Musterstadt, Amt für Gebäudewirtschaft</cbc:Name>
+        <cbc:Name>City of Musterstadt, Building Management Office</cbc:Name>
       </cac:PartyName>
       <cac:PostalAddress>
         <cbc:StreetName>Rathausmarkt 1</cbc:StreetName>
@@ -63,7 +63,7 @@
         </cac:Country>
       </cac:PostalAddress>
       <cac:PartyLegalEntity>
-        <cbc:RegistrationName>Stadt Musterstadt</cbc:RegistrationName>
+        <cbc:RegistrationName>City of Musterstadt</cbc:RegistrationName>
       </cac:PartyLegalEntity>
     </cac:Party>
   </cac:AccountingCustomerParty>
@@ -78,7 +78,7 @@
     </cac:PayeeFinancialAccount>
   </cac:PaymentMeans>
   <cac:PaymentTerms>
-    <cbc:Note>Zahlbar ohne Abzug bis zum 01.09.2026.</cbc:Note>
+    <cbc:Note>Payable without deduction by 1 September 2026.</cbc:Note>
   </cac:PaymentTerms>
   <cac:TaxTotal>
     <cbc:TaxAmount currencyID="EUR">161.50</cbc:TaxAmount>
@@ -105,7 +105,7 @@
     <cbc:InvoicedQuantity unitCode="HUR">8</cbc:InvoicedQuantity>
     <cbc:LineExtensionAmount currencyID="EUR">712.00</cbc:LineExtensionAmount>
     <cac:Item>
-      <cbc:Name>Wartung Schaltanlage</cbc:Name>
+      <cbc:Name>Switchgear maintenance</cbc:Name>
       <cac:ClassifiedTaxCategory>
         <cbc:ID>S</cbc:ID>
         <cbc:Percent>19</cbc:Percent>
@@ -123,7 +123,7 @@
     <cbc:InvoicedQuantity unitCode="H87">3</cbc:InvoicedQuantity>
     <cbc:LineExtensionAmount currencyID="EUR">138.00</cbc:LineExtensionAmount>
     <cac:Item>
-      <cbc:Name>FI-Schutzschalter 40 A</cbc:Name>
+      <cbc:Name>Residual-current circuit breaker, 40 A</cbc:Name>
       <cac:ClassifiedTaxCategory>
         <cbc:ID>S</cbc:ID>
         <cbc:Percent>19</cbc:Percent>
