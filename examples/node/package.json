@@ -1,0 +1,11 @@
+{
+  "name": "validate-invoice-node",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node validate.js"
+  },
+  "dependencies": {
+    "@heyrechnung/validator": "^0.1.0"
+  }
+}

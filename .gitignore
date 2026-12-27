@@ -1,0 +1,7 @@
+node_modules/
+dist/
+target/
+Cargo.lock
+hey-validate
+hey-validate.exe
+.DS_Store
