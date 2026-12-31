@@ -1,0 +1,51 @@
+name: Benchmark
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: heyrechnung version, for example 0.1.1. Empty means the latest one.
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  kosit:
+    name: heyrechnung and KoSIT validator
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      VERSION: ${{ github.event.release.tag_name || inputs.version }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: Run the benchmark
+        run: ./benchmark/run.sh ${VERSION:+"$VERSION"}
+
+      - name: Show the report
+        if: always()
+        run: if [ -f benchmark/work/report.md ]; then cat benchmark/work/report.md >> "$GITHUB_STEP_SUMMARY"; fi
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: benchmark
+          path: |
+            benchmark/work/report.md
+            benchmark/work/results.json
+          if-no-files-found: ignore

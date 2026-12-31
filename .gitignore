@@ -5,3 +5,4 @@ Cargo.lock
 hey-validate
 hey-validate.exe
 .DS_Store
+benchmark/work/
