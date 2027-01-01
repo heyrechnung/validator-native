@@ -217,6 +217,20 @@ curl -fsSL https://github.com/heyrechnung/validator-native/releases/latest/downl
 Add `--json` for the full report. An invalid invoice ends with exit code 1, so a CI
 job fails without further code.
 
+To check many invoices, pass all files in one call. The program loads the rules only once.
+`--json` then prints one line per file:
+
+```sh
+./hey-validate --json invoices/*.xml
+```
+
+```json
+{"file":"invoices/1.xml","report":{"outcome":"ok"}}
+{"file":"invoices/2.xml","error":"Permission denied (os error 13)"}
+```
+
+`report` is shortened here. The exit code is the highest one of all files.
+
 ### Validate XRechnung and ZUGFeRD in PHP, Python, C#, Go, Ruby and Rust
 
 Start `hey-validate` with `--json`, read its standard output and accept the exit codes 0
@@ -305,7 +319,7 @@ and keep their original English text.
 | `invalid` | 1 | A check failed | `issues` |
 | `unknown` | 1 | No check failed, but a required check could not be completed | `notChecked` |
 
-`hey-validate` ends with exit code 2 and no report if it cannot read the file.
+`hey-validate` ends with exit code 2 if it cannot read a file.
 
 An unknown invoice profile does not count as a pass. `notChecked` explains which checks
 could not run.
@@ -368,12 +382,12 @@ Saxon.
 
 | File | First check | Each further check |
 | --- | --- | --- |
-| XRechnung, UBL | 152 ms | 1.7 ms |
-| XRechnung, CII | 110 ms | 1.6 ms |
-| ZUGFeRD PDF, including PDF/A | 97 ms | 8.6 ms |
+| XRechnung, UBL | 141 ms | 0.9 ms |
+| XRechnung, CII | 112 ms | 1.2 ms |
+| ZUGFeRD PDF, including PDF/A | 104 ms | 2.1 ms |
 
 The first check also compiles the schema and the rules. Loading the WebAssembly file takes
-another 22 ms.
+another 23 ms.
 
 ### Comparisons and fuzzing
 
@@ -423,8 +437,8 @@ packages do not contain any test files.
 
 | Download | Size |
 | --- | --- |
-| WebAssembly file, brotli-compressed | 2.04 MB |
-| WebAssembly file without PDF/A, brotli-compressed | 1.41 MB |
+| WebAssembly file, brotli-compressed | 2.31 MB |
+| WebAssembly file without PDF/A, brotli-compressed | 1.61 MB |
 | `hey-validate`, compressed | 5 MB |
 | `hey-validate`, unpacked | 18 to 21 MB |
 

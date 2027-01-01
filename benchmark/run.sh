@@ -4,11 +4,12 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-version=${1:-$(npm view @heyrechnung/validator version)}
+releases=https://github.com/heyrechnung/validator-native/releases
+version=${1:-$(basename "$(curl -fsSLI -o /dev/null -w '%{url_effective}' "$releases/latest")")}
 version=${version#v}
 
 kosit=https://github.com/itplr-kosit
-cli=https://github.com/heyrechnung/validator-native/releases/download/v$version
+cli=$releases/download/v$version
 
 case "$(uname -s)-$(uname -m)" in
   Linux-x86_64) archive=hey-validate-linux-x64.tar.gz ;;
@@ -42,7 +43,5 @@ download "$cli/$archive" "$archive"
 download "$cli/SHA256SUMS" SHA256SUMS
 verify "$(awk -v file="$archive" '$2 == file { print $1 }' work/SHA256SUMS)" "$archive"
 tar -xzf "work/$archive" -C work/cli
-
-npm install --silent --no-save --no-package-lock --no-audit --no-fund "@heyrechnung/validator@$version"
 
 node benchmark.mjs "$version"

@@ -15,7 +15,7 @@ with Apple silicon.
 
 ```sh
 ./run.sh         # latest version
-./run.sh 0.1.1   # a specific version
+./run.sh 0.1.3   # a specific version
 ```
 
 The script downloads everything into `work` and verifies the checksums. The report is in
@@ -41,13 +41,17 @@ business rules.
 | Case | KoSIT validator | heyrechnung |
 | --- | --- | --- |
 | New process | `java -jar validator-1.6.3-standalone.jar` with one invoice | `hey-validate --json` with the same invoice |
-| Running process | Java API, one thread, log off | `@heyrechnung/validator/node`, one thread |
+| Running process | Java API, one thread, log off | `hey-validate --json` with many invoices, one thread |
 
 A new process is what a shell script or a CI job starts. The KoSIT validator loads the
 rules of all its scenarios at every start, and this takes most of the time.
 
 A running process is what a server does. Both tools have loaded their rules and have
-checked all documents 20 times before the measurement starts.
+checked all documents 20 times before the measurement starts. Then they check all documents
+another 50 times. The report shows the average time per document, separately for the 20
+documents without an attachment and the 30 documents with an attachment of about 200 KB.
+Our time includes reading the file and writing the report as JSON.
 
-All times are medians. Both tools create their normal report. PDF/A is not part of the
-benchmark because the KoSIT validator does not check PDF files.
+The time for a new process is the median of five runs. Both tools create their normal
+report. PDF/A is not part of the benchmark because the KoSIT validator does not check PDF
+files.

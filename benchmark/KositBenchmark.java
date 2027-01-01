@@ -44,8 +44,9 @@ public class KositBenchmark {
                     long start = System.nanoTime();
                     Result result = check.checkInput(InputFactory.read(document, file.toString()));
                     double millis = (System.nanoTime() - start) / 1e6;
-                    if (round >= warmup) out.println("time\t" + millis);
-                    if (round == 0) out.println(String.join("\t", "result", file.getFileName().toString(),
+                    String name = file.getFileName().toString();
+                    if (round >= warmup) out.println(String.join("\t", "time", name, Double.toString(millis)));
+                    if (round == 0) out.println(String.join("\t", "result", name,
                         result.getAcceptRecommendation() == AcceptRecommendation.ACCEPTABLE ? "valid" : "invalid",
                         String.join(",", failedRules(result))));
                 }
