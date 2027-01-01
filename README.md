@@ -17,10 +17,19 @@ and names the official rule.
 [npm package](https://www.npmjs.com/package/@heyrechnung/validator) ·
 [Command-line download](https://github.com/heyrechnung/validator-native/releases/latest)
 
-## Faster than Saxon
+## Faster than Saxon and the KoSIT validator
 
-The KoSIT validator runs its rules with Saxon, a Java engine. Our native engine is up to
-3.9 times as fast:
+We checked the same XRechnung invoices with `hey-validate` and the KoSIT validator, both
+with XML Schema and all business rules:
+
+| XRechnung | KoSIT validator 1.6.3 | heyrechnung | heyrechnung is |
+| --- | --- | --- | --- |
+| Start the program and check one invoice | 3,240 ms | 37 ms | **87 times as fast** |
+| Running program | 3.81 ms | 0.61 ms | **6.2 times as fast** |
+| Running program, 200 KB attachment | 8.50 ms | 1.75 ms | **4.9 times as fast** |
+
+The KoSIT validator runs its rules with Saxon, a Java engine. Our native engine alone is up
+to 3.9 times as fast as Saxon:
 
 | EN 16931 rules | Saxon-HE 12.8 | heyrechnung | heyrechnung is |
 | --- | --- | --- | --- |
@@ -362,6 +371,11 @@ WASM URLs and Web Workers.
 
 ### Speed
 
+We measured `hey-validate` 0.1.3 and the KoSIT validator on an Apple M1 Max on 2027-01-01,
+with five official XRechnung examples in UBL and CII and four invalid copies of each. The
+time to start and check one invoice is the median of five runs. The other times are averages
+after 20 warm-up rounds. The script is in [benchmark](benchmark).
+
 Native engine and Saxon-HE 12.8 on an Apple M1 Max, 2026-12-30:
 
 | | EN 16931, Saxon | EN 16931, heyrechnung | XRechnung, Saxon | XRechnung, heyrechnung |
@@ -378,25 +392,25 @@ additional XRechnung rules, heyrechnung checked 76 and Saxon 55. We measured loa
 in a new process. It does not include starting Java or converting the rules to XSLT for
 Saxon.
 
-`@heyrechnung/validator` as WebAssembly in Node.js 24.3 on the same computer, 2026-12-31:
+`@heyrechnung/validator` as WebAssembly in Node.js 24.3 on the same computer, 2027-01-01:
 
 | File | First check | Each further check |
 | --- | --- | --- |
-| XRechnung, UBL | 141 ms | 0.9 ms |
-| XRechnung, CII | 112 ms | 1.2 ms |
-| ZUGFeRD PDF, including PDF/A | 104 ms | 2.1 ms |
+| XRechnung, UBL | 144 ms | 0.9 ms |
+| XRechnung, CII | 115 ms | 1.3 ms |
+| ZUGFeRD PDF, including PDF/A | 107 ms | 2.1 ms |
 
 The first check also compiles the schema and the rules. Loading the WebAssembly file takes
-another 23 ms.
+another 25 ms.
 
 ### Comparisons and fuzzing
 
 | Compared with | Files | Source | Differences | Date |
 | --- | --- | --- | --- | --- |
 | KoSIT validator 1.6.3 | 1,011 XRechnung documents | KoSIT | 0 | 2026-12-31 |
-| Saxon-HE 12.8 | 1,203 EN 16931 documents | CEN | 0 | 2026-12-31 |
-| Saxon-HE 12.8 | 86 XRechnung documents | KoSIT | 0 | 2026-12-31 |
-| Saxon-HE 12.8 | 149 Factur-X invoices | ZUGFeRD corpus | 0 | 2026-12-31 |
+| Saxon-HE 12.8 | 1,203 EN 16931 documents | CEN | 0 | 2027-01-01 |
+| Saxon-HE 12.8 | 86 XRechnung documents | KoSIT | 0 | 2027-01-01 |
+| Saxon-HE 12.8 | 149 Factur-X invoices | ZUGFeRD corpus | 0 | 2027-01-01 |
 | Saxon-HE 12.8, fuzzing | 1,083 EN 16931 documents | CEN | 0 | 2026-12-30 |
 | Saxon-HE 12.8, fuzzing | 576 XRechnung documents | KoSIT | 0 | 2026-12-30 |
 | Saxon-HE 12.8, fuzzing | 3,456 French CTC documents | FNFE | 0 | 2026-12-30 |
